@@ -102,7 +102,7 @@
 				"noNegationElse": "error",
 				"noNestedTernary": "error",
 				// Biome 不能正确处理 `arr.pop()`
-				"noNonNullAssertion": "on",
+				"noNonNullAssertion": "off",
 				"noProcessEnv": "error",
 				"noRestrictedGlobals": "error",
 				"noSubstr": "error",
