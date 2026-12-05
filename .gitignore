@@ -9,4 +9,5 @@ dist
 !.serena/project.yml
 
 # 其它
+.env
 /tmp
