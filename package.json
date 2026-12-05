@@ -1,5 +1,5 @@
 {
-	"name": "template",
+	"name": "@template/workspace",
 	"version": "0.0.0",
 	"private": true,
 	"keywords": [],
@@ -7,37 +7,34 @@
 	"author": "JonnyJong",
 	"type": "module",
 	"scripts": {
+		"build": "exit 0",
+		"check": "run-p check:*",
+		"check:workspace": "tsgo -p ./tsconfig.node.json --noEmit",
+		"fmt": "biome format --write",
+		"lint": "biome lint --write",
 		"prepare": "node scripts/prepare.ts",
-		"lint": "oxlint && eslint",
-		"fmt": "oxfmt",
-		"check": "exit 0",
-		"test": "exit 0",
-		"staged": "lint-staged"
+		"staged": "lint-staged",
+		"test": "exit 0"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^21.2.4",
-		"@commitlint/config-conventional": "^21.2.4",
-		"@eslint/js": "^10.0.1",
-		"@types/node": "^24.19.2",
-		"eslint": "^10.15.0",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-oxlint": "^1.93.0",
-		"eslint-plugin-vue": "^10.12.1",
-		"globals": "^17.14.0",
+		"@biomejs/biome": "^2.6.10",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@types/node": "^26.6.11",
+		"@typescript/native-preview": "7.0.0-dev.20260707.2",
 		"husky": "^9.1.7",
-		"jiti": "^2.7.0",
-		"lint-staged": "^17.6.1",
-		"oxfmt": "^0.78.0",
-		"oxlint": "^1.93.0",
-		"typescript-eslint": "^8.72.2",
-		"vue-eslint-parser": "^10.4.2"
+		"lint-staged": "^17.6.3",
+		"npm-run-all2": "^9.1.0"
+	},
+	"packageManager": "pnpm@12.26.0",
+	"engines": {
+		"node": ">=26"
 	},
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.21.0",
+			"version": "12.26.0",
 			"onFail": "download"
 		}
-	},
-	"packageManager": "pnpm@12.21.0"
+	}
 }

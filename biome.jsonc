@@ -1,0 +1,215 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"root": true,
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"ignoreUnknown": true,
+		"includes": ["**/*", "!**/pnpm-lock.yaml", "!**/.serena/*.yml"]
+	},
+	"overrides": [
+		//#region Vue
+		{
+			"includes": ["**/*.vue"],
+			"linter": {
+				"rules": {
+					"style": {
+						"useImportType": "off"
+					},
+					"correctness": {
+						"noUnusedImports": "off",
+						"noUnusedVariables": "off"
+					}
+				}
+			}
+		}
+		//#endregion
+	],
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"indentWidth": 1,
+		"lineEnding": "lf",
+		"lineWidth": 100,
+		"useEditorconfig": true
+	},
+	"assist": {
+		"actions": {
+			"preset": "recommended",
+			"source": {
+				"useSortedPackageJson": "on",
+				"useSortedAttributes": "on"
+			}
+		},
+		"enabled": true
+	},
+	"linter": {
+		"enabled": true,
+		"domains": {
+			// "tailwind": "recommended",
+			// "react": "recommended",
+			// "vue": "recommended"
+		},
+		"rules": {
+			"complexity": {
+				"noBannedTypes": "off",
+				"noForEach": "error",
+				"noUselessStringConcat": "error",
+				// 允许 `void xxx;` 语法；`noVoidTypeReturn` 默认已经为 `error`
+				"noVoid": "off",
+				"useDateNow": "error",
+				"useMaxParams": {
+					"level": "warn",
+					"options": {
+						"max": 6
+					}
+				},
+				"useSimplifiedLogicExpression": "error",
+				"useWhile": "info"
+			},
+			"correctness": {
+				"noUndeclaredVariables": {
+					"level": "error",
+					"options": {
+						"checkTypes": true
+					}
+				},
+				"noUnknownProperty": "off",
+				"noUnusedFunctionParameters": "error",
+				"noUnusedImports": "error",
+				"noUnusedPrivateClassMembers": "error",
+				"noUnusedVariables": "error",
+				"useParseIntRadix": "off",
+				"useSingleJsDocAsterisk": "info"
+			},
+			"performance": {
+				"noAwaitInLoops": "info",
+				"noDynamicNamespaceImportAccess": "error",
+				"useTopLevelRegex": "warn"
+			},
+			"preset": "recommended",
+			"security": {
+				// Biome 目前对密钥的判断仍然不准确
+				"noSecrets": "off"
+			},
+			"style": {
+				"noEnum": "error",
+				"noExportedImports": "error",
+				"noInferrableTypes": "warn",
+				"noNegationElse": "error",
+				"noNestedTernary": "error",
+				// Biome 不能正确处理 `arr.pop()`
+				"noNonNullAssertion": "on",
+				"noProcessEnv": "error",
+				"noRestrictedGlobals": "error",
+				"noSubstr": "error",
+				"noUnusedTemplateLiteral": "info",
+				"noUselessElse": "error",
+				"noYodaExpression": "error",
+				"useArrayLiterals": "error",
+				"useAsConstAssertion": "info",
+				"useAtIndex": "warn",
+				"useCollapsedElseIf": "error",
+				"useCollapsedIf": "error",
+				"useConsistentArrayType": "error",
+				"useConsistentArrowReturn": "on",
+				"useConsistentBuiltinInstantiation": "error",
+				"useConsistentMemberAccessibility": "error",
+				"useConsistentObjectDefinitions": "error",
+				"useDefaultParameterLast": "error",
+				"useExplicitLengthCheck": "info",
+				"useForOf": "error",
+				"useGroupedAccessorPairs": "error",
+				"useNamingConvention": {
+					"fix": "safe",
+					"level": "warn",
+					"options": {
+						"conventions": [
+							{
+								"formats": ["camelCase", "CONSTANT_CASE", "PascalCase"],
+								"selector": {
+									"kind": "const"
+								}
+							},
+							{
+								"formats": ["CONSTANT_CASE", "PascalCase"],
+								"selector": {
+									"kind": "classProperty",
+									"modifiers": ["readonly", "static"]
+								}
+							},
+							{
+								"match": "[A-Z][0-9a-zA-Z]*",
+								"selector": {
+									"kind": "typeAlias"
+								}
+							},
+							{
+								"match": "[A-Z][0-9a-zA-Z]*",
+								"selector": {
+									"kind": "typeLike"
+								}
+							},
+							{
+								"formats": ["CONSTANT_CASE"],
+								"selector": {
+									"kind": "enumMember"
+								}
+							},
+							{
+								"match": ".*",
+								"selector": {
+									"kind": "any"
+								}
+							}
+						],
+						"requireAscii": true,
+						"strictCase": false
+					}
+				},
+				"useNodeAssertStrict": "warn",
+				"useNodejsImportProtocol": "error",
+				"useObjectSpread": "info",
+				"useShorthandAssign": "warn",
+				"useSingleVarDeclarator": "error",
+				"useTemplate": "error",
+				"useThrowNewError": "error",
+				"useThrowOnlyError": "error",
+				"useTrimStartEnd": "warn"
+			},
+			"suspicious": {
+				"noAlert": "on",
+				"noConstantBinaryExpressions": "on",
+				"noConstEnum": "off",
+				"noDebugger": "warn",
+				"noExplicitAny": "off",
+				"noUnassignedVariables": "on",
+				"noVar": "error",
+				"useAdjacentOverloadSignatures": "on",
+				"useAwait": "on",
+				"useErrorMessage": "on",
+				"useGuardForIn": "on",
+				"useNumberToFixedDigitsArgument": "on",
+				"useStaticResponseMethods": "on",
+				"useStrictMode": "on"
+			}
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single"
+		},
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
+		}
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": {
+			"enabled": true
+		}
+	}
+}

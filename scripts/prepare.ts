@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-import { spawnSync } from "node:child_process";
-import { accessSync, constants, readdirSync, statSync } from "node:fs";
-import path from "node:path";
-import process from "node:process";
+import { spawnSync } from 'node:child_process';
+import { accessSync, constants, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
 
-const ROOT_DIR = path.resolve(import.meta.dirname, "..");
-const BIN_DIR = path.join(ROOT_DIR, "node_modules", ".bin");
-const IS_WINDOWS = process.platform === "win32";
+const ROOT_DIR = path.resolve(import.meta.dirname, '..');
+const BIN_DIR = path.join(ROOT_DIR, 'node_modules', '.bin');
+const IS_WINDOWS = process.platform === 'win32';
 
 // biome-ignore lint/style/noProcessEnv: 查找可执行文件必须读 PATH 等环境变量
 const ENV = process.env;
-const PATHEXT = (ENV.PATHEXT ?? ".COM;.EXE;.BAT;.CMD")
-	.split(";")
+const PATHEXT = (ENV.PATHEXT ?? '.COM;.EXE;.BAT;.CMD')
+	.split(';')
 	.map((extension) => extension.trim().toLowerCase())
 	.filter((extension) => extension.length > 0);
-const WIN_EXTENSIONS = IS_WINDOWS ? PATHEXT : [""];
+const WIN_EXTENSIONS = IS_WINDOWS ? PATHEXT : [''];
 
 const QUOTED = /^"(.*)"$/;
 const CMD_META = /[\s"&|<>()^]/;
@@ -30,8 +30,8 @@ interface Task {
 }
 
 const TASKS: readonly Task[] = [
-	{ name: "Husky", command: "husky", args: [] },
-	{ name: "CodeGraph", command: "codegraph", args: ["init", "--yes"] },
+	{ name: 'Husky', command: 'husky', args: [] },
+	{ name: 'CodeGraph', command: 'codegraph', args: ['init', '--yes'] },
 ];
 
 const log = (message: string): void => {
@@ -81,13 +81,13 @@ function findInBin(name: string): string | undefined {
 
 /** 在 PATH 环境变量中查找 */
 function findInPath(name: string): string | undefined {
-	const pathValue = ENV.PATH ?? ENV.Path ?? "";
+	const pathValue = ENV.PATH ?? ENV.Path ?? '';
 
 	for (const dir of pathValue.split(path.delimiter)) {
 		if (dir.length === 0) continue;
 		for (const extension of WIN_EXTENSIONS) {
 			// Windows 的 PATH 条目可能带引号
-			const candidate = path.join(dir.replace(QUOTED, "$1"), `${name}${extension}`);
+			const candidate = path.join(dir.replace(QUOTED, '$1'), `${name}${extension}`);
 			if (isExecutable(candidate)) return candidate;
 		}
 	}
@@ -107,13 +107,13 @@ function quoteForCmd(value: string): string {
 function spawn(executable: string, args: readonly string[]): ReturnType<typeof spawnSync> {
 	// .cmd/.bat 只能由 cmd.exe 解释执行，参数需自行拼成命令行
 	if (!(IS_WINDOWS && BATCH_FILE.test(executable))) {
-		return spawnSync(executable, args, { cwd: ROOT_DIR, stdio: "inherit" });
+		return spawnSync(executable, args, { cwd: ROOT_DIR, stdio: 'inherit' });
 	}
 
-	const line = [executable, ...args].map(quoteForCmd).join(" ");
-	return spawnSync(ENV.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", `"${line}"`], {
+	const line = [executable, ...args].map(quoteForCmd).join(' ');
+	return spawnSync(ENV.ComSpec ?? 'cmd.exe', ['/d', '/s', '/c', `"${line}"`], {
 		cwd: ROOT_DIR,
-		stdio: "inherit",
+		stdio: 'inherit',
 		windowsVerbatimArguments: true,
 	});
 }
