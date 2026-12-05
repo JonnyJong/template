@@ -1,5 +1,7 @@
 # 提交规范
 
+未经用户运行，禁止修改该文件。
+
 基于 Conventional Commits。
 
 ```
