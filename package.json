@@ -7,7 +7,7 @@
 	"author": "JonnyJong",
 	"type": "module",
 	"scripts": {
-		"prepare": "bash scripts/prepare.sh",
+		"prepare": "node scripts/prepare.ts",
 		"lint": "oxlint && eslint",
 		"fmt": "oxfmt",
 		"check": "exit 0",

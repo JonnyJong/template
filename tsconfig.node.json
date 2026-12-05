@@ -8,11 +8,7 @@
 		"types": ["node"]
 	},
 	"include": [
-		"eslint.base.ts",
-		"eslint.config.ts",
-		"eslint.vue.base.ts",
-		"oxfmt.config.ts",
-		"oxlint.config.ts",
-		"lint-staged.config.ts"
+		"lint-staged.config.ts",
+		"scripts/**/*"
 	]
 }
