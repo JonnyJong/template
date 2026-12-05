@@ -9,7 +9,7 @@
 	"scripts": {
 		"build": "exit 0",
 		"check": "run-p check:*",
-		"check:workspace": "tsgo -p ./tsconfig.node.json --noEmit",
+		"check:workspace": "tsgo -b ./tsconfig.json --noEmit",
 		"fmt": "biome format --write",
 		"lint": "biome lint --write",
 		"prepare": "node scripts/prepare.ts",

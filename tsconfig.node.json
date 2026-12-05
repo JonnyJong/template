@@ -16,7 +16,8 @@
 			"ESNext.SharedMemory",
 			"ESNext.TypedArrays"
 		],
-		"types": ["node"]
+		"types": ["node"],
+		"tsBuildInfoFile": "./cache/tsbuildinfo/workspace.tsbuildinfo"
 	},
 	"include": ["lint-staged.config.ts", "scripts/**/*"]
 }
