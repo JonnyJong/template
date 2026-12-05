@@ -4,6 +4,7 @@
 
 - 修改 [package.json](package.json)
 - 修改 [readme.md](readme.md)
+- 修改 [serena](.serena/project.yml) 配置
 - 更换 [LICENSE](LICENSE)
 
 ## 初始化
